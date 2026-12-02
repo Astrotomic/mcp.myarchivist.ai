@@ -5,6 +5,7 @@ namespace Tests\Feature\Data;
 use App\Data\CampaignData;
 use App\Data\CampaignDataShort;
 use App\Data\CharacterData;
+use App\Data\HeroAwardData;
 use App\Data\JournalDataShort;
 use App\Exceptions\DtoValidationException;
 use App\Exceptions\UnexpectedDtoAttributeException;
@@ -175,6 +176,41 @@ class ArchivistDtoTest extends FeatureTestCase
         });
 
         $this->assertEmpty($reported);
+    }
+
+    public function test_hero_award_accepts_empty_description_from_api(): void
+    {
+        $reported = $this->captureReported(function () {
+            $data = new HeroAwardData([
+                'id' => 'award_1',
+                'campaign_id' => 'camp_1',
+                'session_id' => 'session_1',
+                'title' => 'Hero Award',
+                'description' => '',
+                'created_at' => '2024-01-01',
+            ]);
+
+            $this->assertSame('', $data->get('description'));
+        });
+
+        $this->assertEmpty($reported);
+    }
+
+    public function test_hero_award_reports_missing_description_from_api(): void
+    {
+        $reported = $this->captureReported(function () {
+            new HeroAwardData([
+                'id' => 'award_1',
+                'campaign_id' => 'camp_1',
+                'session_id' => 'session_1',
+                'title' => 'Hero Award',
+                'created_at' => '2024-01-01',
+            ]);
+        });
+
+        $this->assertCount(1, $reported);
+        $this->assertInstanceOf(DtoValidationException::class, $reported[0]);
+        $this->assertStringContainsString('description', $reported[0]->errors->first());
     }
 
     #[DataProvider('characterTypeProvider')]

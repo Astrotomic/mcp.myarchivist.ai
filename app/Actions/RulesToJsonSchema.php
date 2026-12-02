@@ -67,7 +67,7 @@ final readonly class RulesToJsonSchema extends Action
             $params = explode(',', $parts[1] ?? '');
 
             $type = match ($rule) {
-                'required' => $type->required(),
+                'required', 'present' => $type->required(),
                 'nullable' => $type->nullable(),
                 'in' => $type->enum($params),
                 'min' => $type->min(Arr::first($params)),

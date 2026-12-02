@@ -91,6 +91,7 @@
     "required": [
         "status",
         "status_detail",
+        "campaigns",
         "can_write",
         "can_create_session"
     ]

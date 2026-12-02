@@ -11,7 +11,7 @@ class HeroAwardData extends ArchivistDto
             'campaign_id' => ['required', 'string'],
             'session_id' => ['required', 'string'],
             'title' => ['required', 'string'],
-            'description' => ['required', 'string'],
+            'description' => ['present', 'string'],
             'character_name' => ['nullable', 'string'],
             'player_name' => ['nullable', 'string'],
             'tone_mode' => ['nullable', 'string'],
