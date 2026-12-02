@@ -6,6 +6,7 @@ use App\Data\CampaignData;
 use App\Data\CampaignDataShort;
 use App\Data\CharacterData;
 use App\Data\JournalDataShort;
+use App\Data\HeroAwardData;
 use App\Exceptions\DtoValidationException;
 use App\Exceptions\UnexpectedDtoAttributeException;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -172,6 +173,24 @@ class ArchivistDtoTest extends FeatureTestCase
                 'created_at' => '2024-01-01',
                 'updated_at' => '2024-01-01',
             ]);
+        });
+
+        $this->assertEmpty($reported);
+    }
+
+    public function test_hero_award_accepts_empty_description_from_api(): void
+    {
+        $reported = $this->captureReported(function () {
+            $data = new HeroAwardData([
+                'id' => 'award_1',
+                'campaign_id' => 'camp_1',
+                'session_id' => 'session_1',
+                'title' => 'Hero Award',
+                'description' => '',
+                'created_at' => '2024-01-01',
+            ]);
+
+            $this->assertSame('', $data->get('description'));
         });
 
         $this->assertEmpty($reported);
