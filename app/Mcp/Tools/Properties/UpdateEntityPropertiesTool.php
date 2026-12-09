@@ -17,7 +17,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
     'current value and connections). Values: text/ENUM fields take a string (null clears; ENUM matches '.
     'options case-insensitively); NUMBER a number; BOOLEAN true/false; connection fields (non-empty '.
     'connection_types, e.g. allies, memberships, signature_item) take a list of entity ids or '.
-    'exact names that REPLACES the list, [] to clear, or {"add": [...], "remove": [...]} to edit it. '.
+    'exact names or aliases, including non-Latin text. A list replaces the current list. Pass [] to clear it or '.
+    '{"add": [...], "remove": [...]} to edit it. Use an entity ID if a name or alias is ambiguous. '.
     'Unknown keys or entities that do not resolve in the campaign are rejected (nothing is written). '.
     'Returns the updated property tables. Note: PCs have Identity and Connections tables; NPCs, '.
     'creatures, factions, locations and items have a General table.'

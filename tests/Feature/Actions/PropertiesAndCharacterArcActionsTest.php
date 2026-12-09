@@ -97,6 +97,28 @@ final class PropertiesAndCharacterArcActionsTest extends FeatureTestCase
     }
 
     #[Test]
+    public function connection_names_keep_their_original_text_in_the_api_request(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/v1/entities/char_1/properties*' => Http::response($this->fakeProperties(), 200),
+        ]);
+
+        UpdateEntityProperties::make()->execute([
+            'campaign_id' => 'camp_1',
+            'entity_type' => 'characters',
+            'entity_id' => 'char_1',
+            'properties' => [
+                'notable_equipment' => ['add' => ['Шляпа маскировки'], 'remove' => ['ШЛЯПУ МАСКИРОВКИ']],
+            ],
+        ]);
+
+        Http::assertSent(fn (Request $request) => $request->method() === 'PATCH'
+            && $request['properties']['notable_equipment'] === [
+                'add' => ['Шляпа маскировки'], 'remove' => ['ШЛЯПУ МАСКИРОВКИ'],
+            ]);
+    }
+
+    #[Test]
     public function character_arc_actions_hit_the_arc_endpoints(): void
     {
         Http::fake([
