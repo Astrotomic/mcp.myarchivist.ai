@@ -13,11 +13,11 @@ All examples are under `https://assets.myarchivist.ai/onboarding/artifacts/`.
 
 | Artifact | What it is | Needs | Example |
 |---|---|---|---|
-| Recap & summary | The session written up as a readable recap, plus a running campaign summary | notes | — |
+| Recap & summary | A narrative recap of the session, plus a running campaign summary | notes | — |
 | Timeline beats | The session broken into story beats on the campaign timeline | notes | — |
-| Key moments | The biggest scenes, reveals and decisions, each with context | notes | [key-moment.png](https://assets.myarchivist.ai/onboarding/artifacts/key-moment.png) |
-| Compendium | Characters, creatures, places, factions and items pulled from the session, for the GM to approve in Session Review | notes | — |
-| Hero awards | Awards that spotlight each character's moment in the session | notes | [hero-award.png](https://assets.myarchivist.ai/onboarding/artifacts/hero-award.png) |
+| Key moments | The biggest scenes, reveals and decisions, each with context. A Session Highlight: the user generates it after the session is processed | notes | [key-moment.png](https://assets.myarchivist.ai/onboarding/artifacts/key-moment.png) |
+| Compendium wiki | The who, what and where of the session (characters, creatures, places, factions and items), for the GM to approve in Session Review and then explore | notes | — |
+| Hero awards | Awards that spotlight each character's moment in the session. A Session Highlight: the user generates it after the session is processed | notes | [hero-award.png](https://assets.myarchivist.ai/onboarding/artifacts/hero-award.png) |
 | Session handout | A customizable two-page PDF of the session to share with the table | notes | [handout.pdf](https://assets.myarchivist.ai/onboarding/artifacts/handout.pdf) |
 | Character spotlights | Highlights and bullet points for each character | notes | — |
 | Memorable quotes | The best lines from the table, each with context | transcript | [quote.png](https://assets.myarchivist.ai/onboarding/artifacts/quote.png) |
