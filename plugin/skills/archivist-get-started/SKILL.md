@@ -60,50 +60,54 @@ Keep the first message short. Adapt this to the situation instead of pasting it 
 
 > You're connected. Your campaign **{name}** is ready, and it's empty for now. Let's put your game in it.
 >
-> Have you already played a session? Paste or attach whatever you have — a Discord recap, your notes, a doc, a transcript — or just tell me what happened. If you haven't played yet, share your campaign pitch, a character sheet or some lore, and we'll start there.
+> Have you already played a session? Paste or attach whatever you have (a Discord recap, your notes, a doc, a transcript), or just tell me what happened. If you haven't played yet, share your campaign pitch, a character sheet or some lore, and we'll start there.
 
 Then wait. If they've already pasted material in their first message, skip the question and go to Step 2.
 
+Archivist works on one session at a time. If what they share covers several game nights, ask which one to start with, and offer to add the others one at a time afterward.
+
 ## Step 2: Take in their material
 
-Read `references/source-intake.md` for how to handle each kind of source: a Discord recap, bullet notes, a long document, a transcript, a VTT chat log, a character sheet, audio, or memory only. Three rules apply to every source:
+Read `references/source-intake.md` for how to handle each kind of source. Three rules apply to every source:
 
-- **Use only what they gave you.** Don't invent names, events, outcomes or dates to fill gaps. A first session full of made-up facts damages trust in the whole product, and Session Review would then ask the GM to approve fiction. When something is unclear, keep it as an open question.
-- **Ask, don't pad.** If the material is thin, ask up to 3 short, specific questions, one at a time when you can (e.g. *"Who did the party meet, and where did you stop?"*). Their answers become the notes.
-- **Fit what you send to what chat can carry.** You type out everything the tool receives. Keep notes to about 1,500–3,000 words, and only send a transcript unchanged if it's under about 3,000 words. For anything bigger, offer the user a choice: upload the file in the app, which keeps quotes and cast analysis, or let you condense it here into a faithful recap. Follow the condensing method in `references/source-intake.md`. Audio always goes to the app's audio upload, and one game night is one session even if they have both a recording and a document.
+- **Use only what they gave you.** Don't invent names, events, outcomes or dates to fill gaps. A first session full of made-up facts damages trust in the whole product, and Session Review would then ask the GM to approve fiction. When something is unclear, leave it out.
+- **If the material is thin, ask once for more context.** Send one message with two separate prompts, so each answer has its own position. Say they can answer either, both, or skip:
+  - **Before:** what was going on leading into this?
+  - **After:** how did it end, or what happened next?
 
-## Step 3: Show the draft before saving
+  Put the "before" answer at the top of the notes and the "after" answer at the bottom, in their words. If they reply with one block, place it by content, and if you can't tell, ask which it is. If they skip, or the notes are still too short, go to the private journal option in Step 4.
+- **Fit what you send to what chat can carry.** You type out everything the tool receives. Keep notes to about 1,500–3,000 words, and only send a transcript unchanged if it's under about 3,000 words. If a single night is longer than that, let them choose: upload it in the app, which keeps quotes and cast analysis, or let you condense it here into a faithful recap (method in `references/source-intake.md`).
 
-Show one compact preview describing what will be saved, where, in what format, who can see it and any allowance cost. End with a direct question about saving this draft. Wait for an explicit yes or equivalent in the next user reply before calling a write tool. For a session:
+Audio can't go through chat. Take them straight to the audio upload for their campaign (the link is in `references/links.md`).
 
-> **Session 1 · {title}** · {date or "date unknown"}
-> {2–4 sentence recap in their words}
+## Step 3: Show what will be saved, then ask
+
+Show one short preview. It covers what they're sending, where it goes, who can see it, and the cost. End by asking whether to send it. Wait for an explicit yes in their next message before calling a write tool.
+
+> **Ready to send**
+> **Your notes**, about {N} words, saved as written{ · condensed from about X words, if you condensed}{ · with the context you added before and after, if you did}.
+> {One sentence on what the notes cover.}
 >
-> **Archivist will likely pick up:** {characters, places, factions or items you noticed — as a list}
-> **Open questions:** {anything ambiguous, or "none"}
+> **Campaign:** {campaign name}
+> **What happens next:** Archivist writes a narrative recap, builds a structured outline, and pulls out the who, what and where into a wiki you can explore. When it's processed, you can also generate Session Highlights, like hero awards and key moments.
+> **Who sees it:** only you and your co-GMs until you approve it in Session Review. Then your players can too.
+> **Uses:** 1 of your {N} remaining sessions.
 >
-> **Where:** {campaign name} · **As:** a session from {notes | a transcript}{ · condensed from about X words to about Y, if you condensed}
-> **Who sees it:** only you and your co-GMs until you approve it in Session Review; then your players too
-> **Cost:** uses **1 of your {N} remaining sessions**
->
-> Archivist takes about 10 minutes to process it, and then you review and approve what it found. Want me to send it?
+> Want me to send it?
 
-If `sessions_remaining` is null (a co-GM spends the owner's allowance), say "uses one of the campaign's sessions" instead of a number. State the campaign, format, who sees it and the cost every time. Never spend a session without a clear yes: sessions come from a limited allowance, and spending one without asking feels like being charged without consent.
-
-**A yes covers only what you previewed.** If anything changes before you save, preview again and get a new yes. That includes a different campaign, notes instead of a transcript (which loses quotes and cast analysis), or a journal instead of a session (which skips Session Review and processing). Never switch destinations or formats on your own.
-
-- **Initial request or more details.** “Add my notes” starts intake. Answers to follow-up questions, including “that's all I remember,” finish gathering material. For material still too short, offer and preview a private journal entry, then ask whether to save it.
-- **Choosing a night.** “Use the November 21 game” identifies the source. Preview that one night and wait for a separate reply approving its creation.
-- **Choosing both sources.** “Do both” requests a plan. For two sessions from audio and notes of the same night, explain that this uses two sessions, check that there is enough allowance, and preview the exact plan before asking for a separate yes. Audio is uploaded by the user in the app.
-- **Host tool approval.** Ask in chat before issuing the tool call. A host approval dialog is an additional step after the user confirms the preview.
+- If `sessions_remaining` is null (a co-GM spends the owner's allowance), say "one of the campaign's sessions".
+- For a transcript, say "Your transcript, about {N} words, saved as written." A transcript also gets memorable quotes and cast analysis; say so in "What happens next".
+- Don't name the session or write a recap in the preview. Archivist writes its own title and recap, and a preview of ours would only be replaced.
+- A yes covers only what you previewed. If anything changes before you save (a different campaign, notes instead of a transcript, a journal instead of a session), preview again and get a new yes. Never switch destinations or formats on your own.
+- Answers to your questions, a choice of which night to use, and a host tool approval dialog are not a yes to saving. Ask in chat first. The host dialog is an extra step after they say yes.
 
 ## Step 4: Save
 
-**A confirmed draft of a played session with enough material** (see the thresholds in `references/source-intake.md`) → call `create-session-from-notes-tool` with the campaign, the date (or omit it), a title, and the notes you assembled. Pass an `idempotency_key` you generated once for this draft, and reuse that same key if you retry, so a retry can't use a second session.
+**A confirmed draft with enough material** (thresholds in `references/source-intake.md`) → call `create-session-from-notes-tool` with the campaign, the date if it's in the material (otherwise omit it), and the text. Don't pass a title. Pass an `idempotency_key` you generated once for this draft, and reuse that same key if you retry, so a retry can't use a second session.
 
 **Too thin for a session, prep or lore, or no sessions left** → save it without spending a session:
 
-- Session notes that are too short → offer a private journal entry titled "Session 1 notes", so nothing is lost. Preview it: who sees it (only them, unless they share it) and that it won't be processed into a recap. Save with `create-journal-tool` only after they say yes. Tell them it can become a full session once they add more.
+- Notes that are still too short → offer a private journal entry titled "Session 1 notes", so nothing is lost. Preview it: only they can see it, and it won't be turned into a recap. Save with `create-journal-tool` only after they say yes. Tell them it can become a session once they add more.
 - Campaign pitch or setting → `update-campaign-tool` (description), plus a journal for longer lore.
 - Their PC or key NPCs → `create-character-tool`. Locations, factions or items → the matching create tool. Follow the server's wikilink rules.
 
@@ -127,7 +131,7 @@ If the tool isn't in your tool list, check whether any write tool is, such as `c
 End with:
 
 1. **The link** to what you saved. Use the `url` the tool returned, or the patterns in `references/links.md`. For a session: "When processing finishes, open it to review what Archivist found: {link}."
-2. **What they'll get.** Name 2–3 things this session will produce, picked from `references/showcase.md` and **only ones their source type supports**. A notes-based session doesn't get quotes or cast analysis, so don't promise them. If the showcase file lists example links, show one.
+2. **What they'll get.** Name 2–3 things this session will produce, picked from `references/showcase.md` and **only ones their source type supports**. A notes-based session doesn't get quotes or cast analysis, so don't promise them. If the showcase file lists an example link, show one.
 3. **One next step**, not a menu. Good choices:
    - "After your next game, paste the recap here and I'll add Session 2."
    - "Want me to add your character so you can turn them into a trading card?" (Trading cards work right away and don't need a session.)

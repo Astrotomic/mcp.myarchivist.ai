@@ -16,10 +16,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
     'Creates one game session and spends one session from the campaign owner\'s allowance. Call only after showing '.
     'a preview with the campaign, one game night, input format and allowance cost, and receiving a separate '.
     'explicit user reply approving that exact save. Initial requests, choosing a night, providing details, saying '.
-    '"that\'s all" or "do both", and host tool approval do not replace that reply. Changes to the draft or save plan '.
+    '"that\'s all", and host tool approval do not replace that reply. Changes to the draft or save plan '.
     'require a new preview and confirmation. For short notes, gather details or offer a private journal for separate '.
-    'approval. For audio plus notes from the same night, offer app audio upload and a private journal or compendium '.
-    'records. If the user wants two sessions, explain the two-session cost and confirm the exact plan before writing. '.
+    'approval. Audio cannot be sent here; it is uploaded in the Archivist app. '.
     'Accepts session notes or a recap (format "notes", about 500-3,300 '.
     'words) or a "Speaker: words" transcript (format "transcript", about 875-66,000 words; transcripts also get '.
     'quotes and cast analysis). The full text goes in this call, so very long transcripts are better uploaded as files '.
