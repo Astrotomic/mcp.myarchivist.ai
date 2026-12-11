@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\Unit\Data;
+namespace Tests\Feature\Data;
 
 use App\Data\CastInsightsInputData;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\UnitTestCase;
+use Tests\FeatureTestCase;
 
-final class CastInsightsInputDataTest extends UnitTestCase
+final class CastInsightsInputDataTest extends FeatureTestCase
 {
     #[Test]
     public function it_keeps_the_compact_payload_and_insights(): void
