@@ -1,6 +1,7 @@
 ---
 name: archivist-get-started
-description: First-run onboarding for Archivist AI, the campaign memory app for tabletop RPGs. Use this when someone has just connected Archivist, says they're new, asks what Archivist can do or how to set it up, or wants to get their game into Archivist. Also use it when Archivist tools show the user has an empty campaign or no sessions, even if they didn't ask about onboarding. It turns whatever they have on hand into their first saved session, journal entry or compendium records: a Discord recap, notes, a doc, a transcript, a character sheet, or just what they remember.
+description: >-
+  First-run onboarding for Archivist AI, the campaign memory app for tabletop RPGs. Use this when someone has just connected Archivist, says they're new, asks what Archivist can do or how to set it up, or wants to get their game into Archivist. Also use it when Archivist tools show the user has an empty campaign or no sessions, even if they didn't ask about onboarding. It turns whatever they have on hand into their first saved session, journal entry or compendium records: a Discord recap, notes, a doc, a transcript, a character sheet, or just what they remember.
 ---
 
 # Get started with Archivist
