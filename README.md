@@ -173,6 +173,7 @@ Existing OAuth clients that connected before `agent_write` was advertised need t
 | `list_sessions` | List game sessions. Filter by session type or public-only. |
 | `get_session` | Get a session by ID. Optionally include related beats and moments. |
 | `get_session_cast_analysis` | Get cast analysis: talk-share breakdown and core session metrics. |
+| `get_session_cast_insights` | Get a compact (~20KB) cast analysis sized for AI analysis, plus saved Cast Insights. |
 | `get_session_transcript` | Get the cleaned transcript for a game session, including utterances, full text, and aggregate stats. |
 | `get_session_handout` | Get the generated session handout for a game session, including summary, outlines, spotlights, and notable moments. |
 | `patch_session` | Partial update (title, session_date, summary, notes, type, public, image). Explicit-link contract for wikilinks. |
