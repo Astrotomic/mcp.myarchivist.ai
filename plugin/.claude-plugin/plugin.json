@@ -1,7 +1,7 @@
 {
   "name": "archivist-ai",
   "displayName": "Archivist AI",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Read and write your Archivist AI tabletop RPG campaign memory: campaigns, characters, sessions, factions, locations, items, quests, journals, and more.",
   "author": {
     "name": "Archivist AI",
@@ -12,7 +12,6 @@
   "repository": "https://github.com/Astrotomic/mcp.myarchivist.ai",
   "license": "MIT",
   "keywords": ["ttrpg", "tabletop", "campaign", "dnd", "game-master", "mcp"],
-  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.myarchivist.ai/privacy",
   "documentationUrl": "https://developers.myarchivist.ai/mcp",
   "supportUrl": "https://www.myarchivist.ai/contact",
