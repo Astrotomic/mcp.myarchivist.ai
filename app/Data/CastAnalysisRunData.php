@@ -9,7 +9,7 @@ class CastAnalysisRunData extends ArchivistDto
         return [
             'session_id' => ['required', 'string'],
             'status' => ['required', 'string'],
-            'steps' => ['nullable', 'array'],
+            'steps' => ['nullable', 'list'],
         ];
     }
 }
