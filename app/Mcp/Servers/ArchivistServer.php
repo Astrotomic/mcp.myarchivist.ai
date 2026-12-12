@@ -87,6 +87,7 @@ use App\Mcp\Tools\Sessions\GetSessionTool;
 use App\Mcp\Tools\Sessions\GetSessionTranscriptTool;
 use App\Mcp\Tools\Sessions\ListSessionsTool;
 use App\Mcp\Tools\Sessions\PatchSessionTool;
+use App\Mcp\Tools\Sessions\RunSessionCastAnalysisTool;
 use App\Mcp\Tools\Spotlights\CreateSpotlightTool;
 use App\Mcp\Tools\Spotlights\DeleteSpotlightTool;
 use App\Mcp\Tools\Spotlights\GetSpotlightTool;
@@ -211,6 +212,7 @@ final class ArchivistServer extends Server
         GetSessionHandoutTool::class,
         GetSessionTranscriptTool::class,
         PatchSessionTool::class,
+        RunSessionCastAnalysisTool::class,
         CreateSessionFromNotesTool::class,
 
         // Beats
