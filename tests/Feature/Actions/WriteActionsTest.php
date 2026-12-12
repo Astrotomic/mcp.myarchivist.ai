@@ -22,6 +22,8 @@ use App\Actions\Archivist\Locations\CreateLocation;
 use App\Actions\Archivist\Moments\CreateMoment;
 use App\Actions\Archivist\Quests\CreateQuest;
 use App\Actions\Archivist\Sessions\PatchSession;
+use App\Actions\Archivist\Sessions\RunSessionCastAnalysis;
+use App\Data\CastAnalysisRunData;
 use App\Data\LinkMaintenanceResultData;
 use App\Data\SuccessData;
 use App\Services\ArchivistClient;
@@ -742,5 +744,24 @@ final class WriteActionsTest extends FeatureTestCase
             'alias' => 'the Queen',
             'created_at' => '2024-01-01T00:00:00Z',
         ];
+    }
+
+    #[Test]
+    public function run_session_cast_analysis_posts_to_the_run_endpoint(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/v1/sessions/sess_1/cast-analysis/run' => Http::response([
+                'session_id' => 'sess_1',
+                'status' => 'complete',
+                'steps' => ['metrics', 'sentiment'],
+            ], 200),
+        ]);
+
+        $result = RunSessionCastAnalysis::make()->execute(['session_id' => 'sess_1']);
+
+        $this->assertInstanceOf(CastAnalysisRunData::class, $result);
+        $this->assertSame('complete', $result->status);
+        Http::assertSent(fn (Request $request): bool => $request->method() === 'POST'
+            && $request->url() === self::BASE_URL.'/v1/sessions/sess_1/cast-analysis/run');
     }
 }
