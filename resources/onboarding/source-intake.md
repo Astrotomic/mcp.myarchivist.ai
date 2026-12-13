@@ -19,8 +19,8 @@ The server also checks that the text describes a tabletop session. If it rejects
 
 Use this when the material is a transcript over about 3,000 words, or notes over about 3,300 words. Give the user the choice, and recommend the first option for transcripts:
 
-1. **Upload the file in the app (keeps everything).** Link the session form's text upload (`links.md`). The app reads the file itself, with no size problem, keeps the exact wording, and still produces quotes and cast analysis. Offer to save anything else they shared (prep, lore) here while they do that.
-2. **Condense it here into notes.** You write a faithful recap of up to about 3,000 words and send it as `format: notes`. The trade-off: a condensed transcript loses quotes and cast analysis, because those need the original wording. Say so, and get a yes before condensing. This changes the format, so it needs fresh consent (SKILL.md Step 3).
+1. **Upload the file in the app (keeps everything).** Link the session form's text upload (the `links` section). The app reads the file itself, with no size problem, keeps the exact wording, and still produces quotes and cast analysis. Offer to save anything else they shared (prep, lore) here while they do that.
+2. **Condense it here into notes.** You write a faithful recap of up to about 3,000 words and send it as `format: notes`. The trade-off: a condensed transcript loses quotes and cast analysis, because those need the original wording. Say so, and get a yes before condensing. This changes the format, so it needs fresh consent (setup guide Step 3).
 
 Never send a long transcript as `format: transcript` after shortening it. A trimmed or paraphrased transcript is no longer a transcript. If you shorten anything, it's notes.
 
@@ -29,7 +29,7 @@ Never send a long transcript as `format: transcript` after shortening it. A trim
 The goal is a recap of the session as it was played. It is not a summary of the summary.
 
 1. **Read all of it first.** If the host cut off the attachment, or you can't see the whole document, say so. Don't condense what you couldn't read. Ask them to paste the rest in parts, or upload the file in the app.
-2. **One night only.** If the text covers more than one game night, ask which one to start with (see SKILL.md Step 1). Condense only that night. Preview it alone and wait for a later reply approving the save.
+2. **One night only.** If the text covers more than one game night, ask which one to start with (see setup guide Step 1). Condense only that night. Preview it alone and wait for a later reply approving the save.
 3. **Keep, in order of play:**
    - Where the party was and why, at the start
    - Every named character, creature, place, faction and item, spelled exactly as in the source
@@ -43,7 +43,7 @@ The goal is a recap of the session as it was played. It is not a summary of the 
 
 ## Audio recordings
 
-Audio can't go through chat, and nothing here can upload the file to Archivist. Take them straight to the audio upload for their campaign (`links.md`). Audio is the richest source: it produces quotes and cast analysis. Don't ask them to transcribe it themselves to fit chat.
+Audio can't go through chat, and nothing here can upload the file to Archivist. Take them straight to the audio upload for their campaign (the `links` section). Audio is the richest source: it produces quotes and cast analysis. Don't ask them to transcribe it themselves to fit chat.
 
 ## By source
 
@@ -51,7 +51,7 @@ Audio can't go through chat, and nothing here can upload the file to Archivist. 
 - Use `format: notes`.
 - Keep their wording. Turn fragments into short sentences, in the order events happened. Keep names exactly as they spell them.
 - Under about 500 words: ask once, with two separate prompts: **Before** (what was going on leading into this?) and **After** (how did it end, or what happened next?). They can answer either, both, or skip. Put "before" at the top and "after" at the bottom, in their words. Add nothing of your own.
-- Still too short after that, or they have nothing to add: offer a private journal entry. "That's all I remember" ends intake. Show the journal preview and get an explicit yes before calling the journal tool (SKILL.md Step 3). Never pad with invented detail or submit a session to test the limit.
+- Still too short after that, or they have nothing to add: offer a private journal entry. "That's all I remember" ends intake. Show the journal preview and get an explicit yes before calling the journal tool (setup guide Step 3). Never pad with invented detail or submit a session to test the limit.
 
 **A long document (campaign notes, a GM's prep-and-play log)**
 - If it covers several game nights, ask which one to start with. If that night is over budget, follow **How to condense faithfully** above.
@@ -68,7 +68,7 @@ Audio can't go through chat, and nothing here can upload the file to Archivist. 
 - Mention that the Discord bot can import play-by-post channels directly in the web app next time.
 
 **Character sheet, campaign pitch, world lore (nothing played yet)**
-- This isn't a session. Take the prep path in `paths.md`.
+- This isn't a session. Take the prep path in the `paths` section.
 
 **"I don't have anything, I just remember it"**
 - Ask what happened, in their own words, then ask the Before and After prompts above.

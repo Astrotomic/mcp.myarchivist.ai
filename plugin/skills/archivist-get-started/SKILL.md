@@ -45,7 +45,7 @@ Then pick the path by `status`:
 | `empty_campaign` (usually "My First Campaign") | Main path below, using that campaign. Don't create a new one. |
 | `no_sessions_yet` (has characters or lore, no sessions) | Main path, but acknowledge what's already there. |
 | `has_sessions` | Skip the intro. Ask what they'd like to add next. Offer the same intake for their *next* session. |
-| `player_only` | Player path (see `references/paths.md`). Players can't create sessions. |
+| `player_only` | Player path (see the `paths` section). Players can't create sessions. |
 | `no_campaign` | Ask the campaign's name and system in one line. Preview the new campaign, get confirmation, then call `create-campaign-tool` and take the main path. |
 | `subscription_inactive` | The account can't use this connection right now, and every other Archivist tool will fail too. Say so plainly once, with no plans or upgrade pitch. Mention that their campaigns are still in the Archivist app, and don't attempt any saves. |
 
@@ -69,7 +69,7 @@ Archivist works on one session at a time. If what they share covers several game
 
 ## Step 2: Take in their material
 
-Read `references/source-intake.md` for how to handle each kind of source. Three rules apply to every source:
+Read the `source-intake` section for how to handle each kind of source. Three rules apply to every source:
 
 - **Use only what they gave you.** Don't invent names, events, outcomes or dates to fill gaps. A first session full of made-up facts damages trust in the whole product, and Session Review would then ask the GM to approve fiction. When something is unclear, leave it out.
 - **If the material is thin, ask once for more context.** Send one message with two separate prompts, so each answer has its own position. Say they can answer either, both, or skip:
@@ -77,9 +77,9 @@ Read `references/source-intake.md` for how to handle each kind of source. Three 
   - **After:** how did it end, or what happened next?
 
   Put the "before" answer at the top of the notes and the "after" answer at the bottom, in their words. If they reply with one block, place it by content, and if you can't tell, ask which it is. If they skip, or the notes are still too short, go to the private journal option in Step 4.
-- **Fit what you send to what chat can carry.** You type out everything the tool receives. Keep notes to about 1,500–3,000 words, and only send a transcript unchanged if it's under about 3,000 words. If a single night is longer than that, let them choose: upload it in the app, which keeps quotes and cast analysis, or let you condense it here into a faithful recap (method in `references/source-intake.md`).
+- **Fit what you send to what chat can carry.** You type out everything the tool receives. Keep notes to about 1,500–3,000 words, and only send a transcript unchanged if it's under about 3,000 words. If a single night is longer than that, let them choose: upload it in the app, which keeps quotes and cast analysis, or let you condense it here into a faithful recap (method in the `source-intake` section).
 
-Audio can't go through chat. Take them straight to the audio upload for their campaign (the link is in `references/links.md`).
+Audio can't go through chat. Take them straight to the audio upload for their campaign (the link is in the `links` section).
 
 ## Step 3: Show what will be saved, then ask
 
@@ -104,7 +104,7 @@ Show one short preview. It covers what they're sending, where it goes, who can s
 
 ## Step 4: Save
 
-**A confirmed draft with enough material** (thresholds in `references/source-intake.md`) → call `create-session-from-notes-tool` with the campaign, the date if it's in the material (otherwise omit it), and the text. Don't pass a title. Pass an `idempotency_key` you generated once for this draft, and reuse that same key if you retry, so a retry can't use a second session.
+**A confirmed draft with enough material** (thresholds in the `source-intake` section) → call `create-session-from-notes-tool` with the campaign, the date if it's in the material (otherwise omit it), and the text. Don't pass a title. Pass an `idempotency_key` you generated once for this draft, and reuse that same key if you retry, so a retry can't use a second session.
 
 **Too thin for a session, prep or lore, or no sessions left** → save it without spending a session:
 
@@ -131,8 +131,8 @@ If the tool isn't in your tool list, check whether any write tool is, such as `c
 
 End with:
 
-1. **The link** to what you saved. Use the `url` the tool returned, or the patterns in `references/links.md`. For a session: "When processing finishes, open it to review what Archivist found: {link}."
-2. **What they'll get.** Name 2–3 things this session will produce, picked from `references/showcase.md` and **only ones their source type supports**. A notes-based session doesn't get quotes or cast analysis, so don't promise them. If the showcase file lists an example link, show one.
+1. **The link** to what you saved. Use the `url` the tool returned, or the patterns in the `links` section. For a session: "When processing finishes, open it to review what Archivist found: {link}."
+2. **What they'll get.** Name 2–3 things this session will produce, picked from the `showcase` section and **only ones their source type supports**. A notes-based session doesn't get quotes or cast analysis, so don't promise them. If the showcase section lists an example link, show one.
 3. **One next step**, not a menu. Good choices:
    - "After your next game, paste the recap here and I'll add Session 2."
    - "Want me to add your character so you can turn them into a trading card?" (Trading cards work right away and don't need a session.)
@@ -146,9 +146,11 @@ End with:
 - If they just want to look around, that's fine. Offer to create one record (usually their character) so the campaign isn't empty, and stop there.
 - If they say no or "later", respect it. Tell them they can say "set up Archivist" any time to resume.
 
-## Reference files
+## Reference sections
 
-- `references/source-intake.md` — how to turn each kind of source into session notes; size thresholds; transcript format
-- `references/paths.md` — the player path, returning users, the prep-only path, no-sessions-left
-- `references/showcase.md` — what each artifact is, what it needs, and example links to show
-- `references/links.md` — deep-link URL patterns for the web app
+These sections come from `get-started-tool`. Pass `guide_section` with the section name and `include_setup_guide: false`. Fetch a section when a step points to it, not up front.
+
+- `source-intake`: how to turn each kind of source into session notes; size thresholds; transcript format
+- `paths`: the player path, returning users, the prep-only path, no-sessions-left
+- `showcase`: what each artifact is, what it needs, and examples to show
+- `links`: page patterns for the web app, for when a tool result has no `url`

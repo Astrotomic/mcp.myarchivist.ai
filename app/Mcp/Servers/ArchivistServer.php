@@ -103,7 +103,7 @@ use Laravel\Mcp\Server\Attributes\Version;
 use Laravel\Mcp\Server\Transport\FakeTransporter;
 
 #[Name('Archivist AI')]
-#[Version('3.3.0')]
+#[Version('3.3.1')]
 #[Instructions(<<<'INSTRUCTIONS'
 `get-started-tool` returns a user's setup status and Archivist's guided setup steps. It covers requests to set up Archivist, get started, add a first session, or work in an empty campaign.
 
