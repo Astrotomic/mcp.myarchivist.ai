@@ -16,9 +16,9 @@
 
 The official [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for [Archivist AI](https://www.myarchivist.ai) -- a TTRPG campaign memory platform for game masters and players.
 
-Registry metadata lives in [`server.json`](./server.json). Publishing to the [official MCP Registry](https://modelcontextprotocol.io/registry) is automated on version tags via [`.github/workflows/publish-mcp.yml`](./.github/workflows/publish-mcp.yml) (`git tag v3.2.0 && git push origin v3.2.0`).
+Registry metadata lives in [`server.json`](./server.json). Publishing to the [official MCP Registry](https://modelcontextprotocol.io/registry) is automated on version tags via [`.github/workflows/publish-mcp.yml`](./.github/workflows/publish-mcp.yml).
 
-Connect AI assistants like Claude, ChatGPT, Cursor, Notion, and Windsurf directly to your campaign data: characters, sessions, locations, factions, items, quests, journals, key moments, hero awards, quotes, spotlights, and more.
+Connect AI assistants like Claude, ChatGPT, Cursor, Notion, and Windsurf directly to your campaign data, including characters, sessions, locations, maps, factions, items, quests, journals, key moments, hero awards, quotes, and spotlights.
 
 ## Quick Start
 
@@ -294,9 +294,11 @@ Character Arc is available for player characters (type `PC`).
 
 | Tool | Description |
 |------|-------------|
-| `get-location-map-tool` | Read map metadata and the authenticated PNG path by `campaign_id` and `location_id`. Supply `map_id` if the location has multiple maps. A matching PNG preview is included when available. |
-| `update-map-tool` | Update the name, scale, or uploaded image by `map_id`. Provide the `expected_revision` from a fresh read. Use the map image URL returned by Archivist's map upload flow to replace an image. |
+| `get-location-map-tool` | Read map metadata and the authenticated PNG path by `campaign_id` and `location_id`. Supply `map_id` when several maps match. A GM-perspective PNG preview up to 512 pixels on its longest side is included when available. Fog is applied, and the preview can contain private campaign content. |
+| `update-map-tool` | Update the name, scale, or uploaded image by `map_id`. Provide the `expected_revision` from a fresh read. To replace the image, upload the source file with the Maps API and pass the resulting `image_url`. |
 | `delete-map-tool` | Delete the map, its versions, and its overlays by `map_id`. The location record remains. |
+
+Maps require campaign manager access. With agent OAuth, campaign managers use `agent_read` for map reads. Updates and deletion require a campaign owner's connection with `agent_write`. Use the Maps API to request a public or specific player export. [Archivist developer docs](https://developers.myarchivist.ai)
 
 ### Images
 

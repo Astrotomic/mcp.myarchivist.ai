@@ -56,7 +56,8 @@ abstract class Tool extends BaseTool
      */
     public function shouldRegister(AuthContext $authContext): bool
     {
-        if (! $this->action() instanceof WriteApiAction) {
+        // The public card advertises capabilities and OAuth requirements before sign-in.
+        if (request()->routeIs('well-known.mcp.server-card') || ! $this->action() instanceof WriteApiAction) {
             return true;
         }
 

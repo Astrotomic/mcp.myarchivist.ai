@@ -10,12 +10,14 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Get a location map and its authenticated image path, dimensions, and revision. When available, attach a PNG preview with map fog applied and a maximum side of 512 pixels. Supply map_id when multiple maps belong to the location.')]
+#[Title('Get location map')]
+#[Description('Get a location map and its authenticated image path, dimensions, and revision. When available, attach a GM-perspective PNG preview with fog applied and a maximum side of 512 pixels. The preview can contain private campaign content. Supply map_id when multiple maps belong to the location.')]
 #[IsReadOnly(true)]
 #[IsDestructive(false)]
 #[IsIdempotent(true)]

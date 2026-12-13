@@ -103,13 +103,17 @@ use Laravel\Mcp\Server\Attributes\Version;
 use Laravel\Mcp\Server\Transport\FakeTransporter;
 
 #[Name('Archivist AI')]
-#[Version('3.2.0')]
+#[Version('3.3.0')]
 #[Instructions(<<<'INSTRUCTIONS'
 `get-started-tool` returns a user's setup status and Archivist's guided setup steps. It covers requests to set up Archivist, get started, add a first session, or work in an empty campaign.
 
 Before any onboarding save, show the specific draft, destination, format, visibility and allowance cost. Wait for a separate user reply explicitly approving that save before calling a write tool. Selecting an option, providing more details or authorizing a host tool prompt is part of the flow and does not replace that reply. Preview material changes and get a new confirmation.
 
-Read/write access to Archivist AI TTRPG campaign data: campaigns, characters (including Properties and Character Arc), sessions, beats, key moments (moments), hero awards, quotes, spotlights, factions, locations, items, quests, journals, journal folders, entity links, and entity images. Archivist AI is a campaign memory platform for tabletop RPG game masters and players.
+Read/write access to Archivist AI TTRPG campaign data: campaigns, characters (including Properties and Character Arc), sessions, beats, key moments (moments), hero awards, quotes, spotlights, factions, locations, maps, items, quests, journals, journal folders, entity links, and entity images. Archivist AI is a campaign memory platform for tabletop RPG game masters and players.
+
+## Location maps
+
+`get-location-map-tool` returns dimensions and revision and can attach a PNG preview from the GM perspective with fog applied. The preview can contain private campaign content. When a location has several maps, the tool returns matching IDs and names for selection. `update-map-tool` changes a map's name, scale, or previously uploaded image and requires its current revision. `delete-map-tool` removes the specified map, its versions, and its overlays while keeping the location. With agent OAuth, campaign managers need `agent_read` for reads, and campaign owners need `agent_write` for writes.
 
 ## Creatures
 

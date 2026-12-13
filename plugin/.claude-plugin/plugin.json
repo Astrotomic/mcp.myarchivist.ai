@@ -1,8 +1,8 @@
 {
   "name": "archivist-ai",
   "displayName": "Archivist AI",
-  "version": "3.2.2",
-  "description": "Read and write your Archivist AI tabletop RPG campaign memory: campaigns, characters, sessions, factions, locations, items, quests, journals, and more.",
+  "version": "3.3.0",
+  "description": "Read and write your Archivist AI tabletop RPG campaign memory, including characters, sessions, locations, maps, quests, and journals.",
   "author": {
     "name": "Archivist AI",
     "email": "support@myarchivist.ai",

@@ -30,7 +30,7 @@ return [
          * In web mode the Bearer token from the incoming request is passed through
          * directly to the Archivist API and this value is ignored.
          */
-        'api_key' => env('ARCHIVIST_API_KEY'),
+        'api_key' => env('ARCHIVIST_API_KEY', ''),
 
         /*
          * OAuth scopes supported by the Archivist API.
