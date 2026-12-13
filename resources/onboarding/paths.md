@@ -7,7 +7,7 @@ Goal: by the end, the campaign has a premise, at least one character, and someth
 1. **Campaign pitch or setting.** Call `update-campaign-tool` to set the campaign description; preview it first. Put longer lore in `create-journal-tool`, titled e.g. "World primer".
 2. **Their PCs, or the party.** Use `create-character-tool` with type `PC` for each sheet they share. Keep it to what's on the sheet. Set the structured fields with `update-entity-properties-tool` (class, species, etc.).
 3. **Key NPCs, places, factions.** Create a few, not dozens. Ask before saving more than ~5 records at once.
-4. **The show-off moment.** Link a character to its trading card (`links.md`). Trading cards work immediately, without a processed session.
+4. **The show-off moment.** Link a character to its trading card (the `links` section). Trading cards work immediately, without a processed session.
 5. **Next step:** "After your first game, paste your notes or recap here and I'll turn it into Session 1."
 
 Compendium records created this way are saved directly. They don't go through Session Review and they don't use a session.

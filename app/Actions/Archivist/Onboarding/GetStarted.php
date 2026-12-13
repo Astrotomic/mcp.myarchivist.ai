@@ -302,7 +302,7 @@ final readonly class GetStarted extends ApiAction
 
         $body = trim((string) preg_replace('/\A---\R.*?\R---\R/s', '', $skill));
 
-        return '<!-- Archivist setup guide. Reference sections (references/*.md) are available from '
+        return '<!-- Archivist setup guide. Reference sections are available from '
             .'get-started-tool with guide_section: '.implode(', ', self::REFERENCE_SECTIONS).'. -->'."\n\n".$body;
     }
 
@@ -312,7 +312,7 @@ final readonly class GetStarted extends ApiAction
             return null;
         }
 
-        $content = @file_get_contents(base_path(self::SKILL_DIR)."/references/{$section}.md");
+        $content = @file_get_contents(resource_path('onboarding')."/{$section}.md");
 
         return is_string($content) ? Str::of($content)->trim()->toString() : null;
     }
