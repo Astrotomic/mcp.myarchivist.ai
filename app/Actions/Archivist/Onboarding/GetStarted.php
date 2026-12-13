@@ -26,8 +26,6 @@ final readonly class GetStarted extends ApiAction
 
     private const STARTER_CAMPAIGN_TITLE = 'My First Campaign';
 
-    private const SKILL_DIR = 'plugin/skills/archivist-get-started';
-
     /** Reference sections a caller can request one at a time with `guide_section`. */
     public const REFERENCE_SECTIONS = ['source-intake', 'paths', 'showcase', 'links'];
 
@@ -288,14 +286,14 @@ final readonly class GetStarted extends ApiAction
     }
 
     /**
-     * Archivist's setup guide: the archivist-get-started skill's SKILL.md without its frontmatter,
+     * Archivist's setup guide: the onboarding setup guide without its frontmatter,
      * for hosts that don't load plugin skills (e.g. a Claude connector without the plugin).
      * Reference sections are left out to keep the result small; a caller fetches one with
      * `guide_section`.
      */
     public static function setupGuide(): ?string
     {
-        $skill = @file_get_contents(base_path(self::SKILL_DIR).'/SKILL.md');
+        $skill = @file_get_contents(resource_path('onboarding/setup-guide.md'));
         if (! is_string($skill)) {
             return null;
         }

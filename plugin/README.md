@@ -19,9 +19,9 @@ Campaign managers can ask Claude to find a map for a location and show its dimen
 
 With a campaign owner's write access, Claude can update a map's name, scale, or previously uploaded image. Deleting a map removes its versions and overlays and keeps the location.
 
-## Included skill
+## Getting started
 
-- **`archivist-get-started`**: first-run onboarding. When someone has just connected Archivist or their campaign is empty, Claude asks what they have, such as a recap, notes, a transcript, a character sheet or just what they remember. Claude then previews a draft and, with their confirmation, saves it as their first session, a journal entry or compendium records. A session uses one of the account's sessions and always goes to Session Review in the app before anything is added to the campaign.
+Ask Claude to set up Archivist. Claude checks where your campaign stands, asks what you have (a recap, notes, a transcript, a character sheet or just what you remember), previews a draft, and saves it only after you confirm. A session uses one of the account's sessions and always goes to Session Review in the app before anything is added to the campaign.
 
 ## Links
 
