@@ -312,7 +312,7 @@ final readonly class GetStarted extends ApiAction
             return null;
         }
 
-        $content = @file_get_contents(resource_path("onboarding")."/{$section}.md");
+        $content = @file_get_contents(resource_path('onboarding')."/{$section}.md");
 
         return is_string($content) ? Str::of($content)->trim()->toString() : null;
     }
