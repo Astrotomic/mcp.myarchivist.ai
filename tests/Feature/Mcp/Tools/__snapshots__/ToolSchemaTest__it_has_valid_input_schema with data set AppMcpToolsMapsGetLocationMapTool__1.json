@@ -1,0 +1,24 @@
+{
+    "properties": {
+        "campaign_id": {
+            "maxLength": 80,
+            "type": "string"
+        },
+        "location_id": {
+            "maxLength": 80,
+            "type": "string"
+        },
+        "map_id": {
+            "maxLength": 80,
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "campaign_id",
+        "location_id"
+    ]
+}

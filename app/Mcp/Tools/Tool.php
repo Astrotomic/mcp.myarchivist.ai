@@ -56,7 +56,8 @@ abstract class Tool extends BaseTool
      */
     public function shouldRegister(AuthContext $authContext): bool
     {
-        if (! $this->action() instanceof WriteApiAction) {
+        // The public card advertises capabilities and OAuth requirements before sign-in.
+        if (request()->routeIs('well-known.mcp.server-card') || ! $this->action() instanceof WriteApiAction) {
             return true;
         }
 
@@ -84,6 +85,11 @@ abstract class Tool extends BaseTool
             return Response::error($this->connectionErrorMessage($e));
         }
 
+        return $this->formatResponse($response);
+    }
+
+    protected function formatResponse(ArchivistDto|LengthAwarePaginator $response): Response|ResponseFactory
+    {
         if ($response instanceof LengthAwarePaginator) {
             $structured = Arr::except($response->toArray(), [
                 'first_page_url',

@@ -1,0 +1,81 @@
+{
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "campaign_id": {
+            "type": "string"
+        },
+        "location_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "name": {
+            "type": "string"
+        },
+        "scale": {
+            "type": "string"
+        },
+        "revision": {
+            "type": "integer"
+        },
+        "width": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "height": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "extent_width_km": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "extent_height_km": {
+            "type": [
+                "number",
+                "null"
+            ]
+        },
+        "display_distance_unit": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "encounter_grid": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "image_path": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "preview_error": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "type": "object",
+    "required": [
+        "id",
+        "campaign_id",
+        "name",
+        "scale",
+        "revision"
+    ]
+}

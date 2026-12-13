@@ -1,0 +1,12 @@
+{
+    "properties": {
+        "map_id": {
+            "maxLength": 80,
+            "type": "string"
+        }
+    },
+    "type": "object",
+    "required": [
+        "map_id"
+    ]
+}

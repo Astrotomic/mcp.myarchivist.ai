@@ -2,7 +2,7 @@
 
 Connects Claude to [Archivist AI](https://www.myarchivist.ai), the campaign memory platform for tabletop RPG game masters and players.
 
-Once installed, Claude can read and write your campaign data: campaigns, characters, sessions, beats, key moments, hero awards, quotes, spotlights, factions, locations, items, quests, journals, and the links between them.
+Once installed, Claude can read and write your campaign data, including campaigns, characters, sessions, locations, maps, items, quests, journals, and the links between those records.
 
 ## How it connects
 
@@ -12,6 +12,12 @@ The plugin adds one remote MCP server:
 - **Sign-in:** OAuth. The first time Claude uses a tool, you're asked to sign in to Archivist AI in your browser and approve access. The plugin itself stores no credentials and reads nothing from your machine.
 
 Write tools (create, update, delete, image upload) need the `agent_write` scope. If they're missing, reconnect and approve write access.
+
+## Location maps
+
+Campaign managers can ask Claude to find a map for a location and show its dimensions and available PNG preview. The preview uses the GM perspective with fog applied and can contain private content. If a location has several maps, give Claude the map you want to use.
+
+With a campaign owner's write access, Claude can update a map's name, scale, or previously uploaded image. Deleting a map removes its versions and overlays and keeps the location.
 
 ## Included skill
 

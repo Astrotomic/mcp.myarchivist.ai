@@ -1,0 +1,37 @@
+{
+    "properties": {
+        "map_id": {
+            "maxLength": 80,
+            "type": "string"
+        },
+        "expected_revision": {
+            "minimum": 0,
+            "type": "integer"
+        },
+        "name": {
+            "maxLength": 255,
+            "type": "string"
+        },
+        "scale": {
+            "enum": [
+                "world",
+                "region",
+                "settlement",
+                "district",
+                "site",
+                "interior",
+                "encounter"
+            ],
+            "type": "string"
+        },
+        "image_url": {
+            "maxLength": 2048,
+            "type": "string"
+        }
+    },
+    "type": "object",
+    "required": [
+        "map_id",
+        "expected_revision"
+    ]
+}

@@ -13,12 +13,11 @@ class ArchivistClient
         private readonly bool $usesApiKey = true,
     ) {}
 
-    public function get(string $path, array $query = [], ?int $timeout = null): Response
+    public function get(string $path, array $query = [], ?int $timeout = null, bool $allowRedirects = true): Response
     {
-        return $this->request($timeout)->get(
-            url: $path,
-            query: $this->normalizeQuery($query),
-        );
+        return $this->request($timeout)
+            ->when(! $allowRedirects, fn (PendingRequest $request) => $request->withoutRedirecting())
+            ->get(url: $path, query: $this->normalizeQuery($query));
     }
 
     /**

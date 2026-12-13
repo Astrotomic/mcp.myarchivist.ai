@@ -7,6 +7,9 @@ use App\Mcp\Tools\Beats\GetBeatTool;
 use App\Mcp\Tools\Images\GetImageUsageTool;
 use App\Mcp\Tools\Images\InitImageUploadTool;
 use App\Mcp\Tools\Links\CreateLinkTool;
+use App\Mcp\Tools\Maps\DeleteMapTool;
+use App\Mcp\Tools\Maps\GetLocationMapTool;
+use App\Mcp\Tools\Maps\UpdateMapTool;
 use App\Services\ArchivistClient;
 use App\Services\AuthContext;
 use Illuminate\Support\Facades\Http;
@@ -44,6 +47,7 @@ final class ScopeGatingTest extends FeatureTestCase
 
         $this->assertTrue((new GetBeatTool)->shouldRegister($authContext));
         $this->assertTrue((new GetImageUsageTool)->shouldRegister($authContext));
+        $this->assertTrue((new GetLocationMapTool)->shouldRegister($authContext));
     }
 
     #[Test]
@@ -56,6 +60,8 @@ final class ScopeGatingTest extends FeatureTestCase
         $this->assertFalse((new CreateBeatTool)->shouldRegister($authContext));
         $this->assertFalse((new CreateLinkTool)->shouldRegister($authContext));
         $this->assertFalse((new InitImageUploadTool)->shouldRegister($authContext));
+        $this->assertFalse((new UpdateMapTool)->shouldRegister($authContext));
+        $this->assertFalse((new DeleteMapTool)->shouldRegister($authContext));
     }
 
     #[Test]
