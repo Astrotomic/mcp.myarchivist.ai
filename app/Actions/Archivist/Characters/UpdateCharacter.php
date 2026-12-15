@@ -3,7 +3,7 @@
 namespace App\Actions\Archivist\Characters;
 
 use App\Actions\Archivist\WriteApiAction;
-use App\Data\CharacterData;
+use App\Data\CharacterPatchData;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\ValidatedInput;
 
@@ -29,13 +29,13 @@ final readonly class UpdateCharacter extends WriteApiAction
     protected function request(ValidatedInput $input): Response
     {
         return $this->client->patch(
-            "/v1/characters/{$input->string('character_id')}",
+            "/v1/characters/{$input->string('character_id')}?preserve_wikilinks=true",
             $input->except('character_id'),
         );
     }
 
-    protected function map(array $data): CharacterData
+    protected function map(array $data): CharacterPatchData
     {
-        return new CharacterData($data);
+        return new CharacterPatchData($data);
     }
 }

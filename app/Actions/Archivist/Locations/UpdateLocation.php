@@ -3,7 +3,7 @@
 namespace App\Actions\Archivist\Locations;
 
 use App\Actions\Archivist\WriteApiAction;
-use App\Data\LocationData;
+use App\Data\LocationPatchData;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\ValidatedInput;
 
@@ -25,13 +25,13 @@ final readonly class UpdateLocation extends WriteApiAction
     protected function request(ValidatedInput $input): Response
     {
         return $this->client->patch(
-            "/v1/locations/{$input->string('location_id')}",
+            "/v1/locations/{$input->string('location_id')}?preserve_wikilinks=true",
             $input->except('location_id'),
         );
     }
 
-    protected function map(array $data): LocationData
+    protected function map(array $data): LocationPatchData
     {
-        return new LocationData($data);
+        return new LocationPatchData($data);
     }
 }
