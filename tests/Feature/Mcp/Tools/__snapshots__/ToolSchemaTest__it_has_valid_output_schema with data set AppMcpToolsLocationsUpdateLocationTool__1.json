@@ -65,6 +65,12 @@
                 "array",
                 "null"
             ]
+        },
+        "wikilink_changes": {
+            "type": [
+                "array",
+                "null"
+            ]
         }
     },
     "type": "object",
