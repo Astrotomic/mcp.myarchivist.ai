@@ -26,6 +26,7 @@ use App\Actions\Archivist\Sessions\RunSessionCastAnalysis;
 use App\Data\CastAnalysisRunData;
 use App\Data\LinkMaintenanceResultData;
 use App\Data\SuccessData;
+use App\Exceptions\ArchivistApiException;
 use App\Services\ArchivistClient;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -135,7 +136,7 @@ final class WriteActionsTest extends FeatureTestCase
     public function update_character_accepts_creature_type(): void
     {
         Http::fake([
-            self::BASE_URL.'/v1/characters/char_1' => Http::response(
+            self::BASE_URL.'/v1/characters/char_1?preserve_wikilinks=true' => Http::response(
                 array_merge($this->fakeCharacter(), ['type' => 'Creature']),
                 200,
             ),
@@ -154,19 +155,54 @@ final class WriteActionsTest extends FeatureTestCase
     {
         $original = 'Rumoured heir of [[House Vale]].';
 
+        $changes = [[
+            'field' => 'description',
+            'created' => [['alias' => 'House Vale', 'to_type' => 'Faction', 'to_id' => 'fac_1']],
+            'removed' => [],
+            'retargeted' => [],
+            'unresolved' => [],
+        ]];
+
         Http::fake([
-            self::BASE_URL.'/v1/characters/char_1' => Http::response($this->fakeCharacter($original), 200),
+            self::BASE_URL.'/v1/characters/char_1?preserve_wikilinks=true' => Http::response(
+                $this->fakeCharacter($original) + ['wikilink_changes' => $changes], 200,
+            ),
         ]);
 
-        UpdateCharacter::make()->execute([
+        $result = UpdateCharacter::make()->execute([
             'character_id' => 'char_1',
             'description' => $original,
         ]);
 
+        self::assertSame($changes, $result->get('wikilink_changes'));
         Http::assertSent(function (Request $request) use ($original) {
             return $request->method() === 'PATCH'
                 && $request['description'] === $original;
         });
+    }
+
+    #[Test]
+    public function update_character_exposes_rejected_link_removals_to_the_caller(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/v1/characters/char_1?preserve_wikilinks=true' => Http::response([
+                'detail' => [
+                    'code' => 'wikilink_removal_requires_explicit_edit',
+                    'field' => 'description',
+                    'aliases' => ['House Vale'],
+                    'message' => 'Keep the links bracketed or remove them with the explicit link tool first.',
+                ],
+            ], 409),
+        ]);
+
+        $this->expectException(ArchivistApiException::class);
+        $this->expectExceptionCode(409);
+        $this->expectExceptionMessage('House Vale');
+
+        UpdateCharacter::make()->execute([
+            'character_id' => 'char_1',
+            'description' => 'Rumoured heir of House Vale.',
+        ]);
     }
 
     #[Test]

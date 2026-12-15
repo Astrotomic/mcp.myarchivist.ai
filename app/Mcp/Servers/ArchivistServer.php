@@ -121,26 +121,26 @@ Creatures use the Character tools and record IDs. Pass `type: "Creature"` to `cr
 
 ## Wikilinks (IMPORTANT for write tools)
 
-Textual references between records use `[[Target Name|Optional Alias]]` markup. The API's handling of wikilinks depends on the record type, and getting this wrong on a write will silently destroy existing links. Before editing any text field that carries wikilinks, always:
+Textual references between records use `[[Target Name|Optional Alias]]` markup. The API handles wikilinks differently by record type. An edit replaces the supplied text field, not just the changed words. Before editing any text field that carries wikilinks, always:
 
-1. **Read first with `with_links: true`** — every Get/List tool for Character, Faction, Location, Item, Moment, Beat, Session, and Journal now accepts this parameter (default false to preserve legacy behavior). Without it, stored text comes back with wikilinks stripped, so a naive round-trip write erases every link on the source record.
+1. **Read first with `with_links: true`** — every Get/List tool for Character, Faction, Location, Item, Moment, Beat, Session, and Journal now accepts this parameter (default false to preserve legacy behavior). Without it, stored text comes back with wikilinks stripped and is not a safe source for an edit.
 
-2. **Preserve existing markup** — leave `[[Alice|Al]]` intact unless you intend to change the alias/target. To rename an alias, edit inside the brackets. To repoint at a different entity, change the visible target name (`[[Alice]]` → `[[Alicia]]`). To remove, unbracket.
+2. **Preserve existing markup** — leave `[[Alice|Al]]` intact unless you intend to change the alias/target. For compendium text, removing an existing link from the submitted text blocks the save. For an intentional removal, use `delete_link` and then edit the text. To repoint an existing link, use the explicit link tool with the verified target ID; changing the bracket text alone does not retarget it.
 
 3. **Understand the per-type contract**:
-   - **Compendium entities (Character/Faction/Location/Item + Character.backstory)** — Auto-resolve: the API extracts `[[…]]` from the new text, matches each against entities in the same campaign, and syncs Link rows (inserts/updates/deletes) so the Link table matches the text. New `[[Alias]]` markup for a matchable entity creates a Link automatically. **Important:** on write, the API deletes existing Link rows from this entity when their `alias` no longer appears wrapped in the text — even if those links existed before your edit.
+   - **Compendium entities (Character/Faction/Location/Item + Character.backstory)** — New brackets create a link only on a unique exact campaign match. Existing targets are preserved. Review the `wikilink_changes` response for additions and unresolved labels. If a label is ambiguous and the correct entity is known, use `create_link` with its actual ID.
    - **Sessions, Beats, Moments** — Explicit-link only: new `[[Alias]]` markup in `summary`/`description`/`content` is **stripped unless a matching Link already exists** for that source. To add a wikilink, first call `create_link` with the correct `from_type`/`from_id`, then update the text with `[[Alias]]`.
    - **Journals** — Rendering-only: `[[…]]` in stored content is honored on read with `with_links: true`, but writes do not auto-populate the Link table. Use `create_link` (from_type=Journal) if you want persistent link tracking.
    - **Deletes** — When you delete a Character/Faction/Location/Item/Moment, the API automatically unbrackets all `[[alias]]` references to it across every referring record. No manual cleanup is required.
 
 4. **When updating compendium text (description / backstory)** — use this order every time:
    1. Fetch the entity with `with_links: true`.
-   2. Call `list_links` with `from_id` = the entity's id and `from_type` = `Character`, `Faction`, `Location`, or `Item`. Store every returned `alias` in memory.
+   2. Call `list_links` with `from_id` = the entity's id and `from_type` = `Character`, `Backstory`, `Faction`, `Location`, or `Item`, matching the text field. Store every returned `alias` in memory.
    3. Draft or rewrite the prose.
    4. Re-wrap each stored link `alias` as `[[alias]]` anywhere that alias still appears in the new text (use `[[Target Name|alias]]` only when that link intentionally used a different display label).
    5. **Discovery pass:** for other proper nouns / entity references in the draft, call `list_characters`, `list_factions`, `list_locations`, and/or `list_items` with the `search` parameter — one call per candidate name. Read only `character_name` or `name` (and `aliases` when present) from matches; do not ingest full `description` bodies unless you need detail. Paginate only when search is inconclusive — there is no separate "names only" endpoint.
-   6. Wrap confirmed matches per the **Wikilink markup format** rules below. Compendium writes auto-create Link rows — no `create_link` call needed for Character/Faction/Location/Item targets.
-   7. Write with the matching update tool.
+   6. Wrap confirmed matches per the **Wikilink markup format** rules below. Use `create_link` only for a verified explicit target if text alone is ambiguous.
+   7. Write with the matching update tool and report any unresolved labels.
 
 5. **When creating compendium records from scratch** — after drafting text, run the discovery pass (steps 5–6 above) before the create call, then include all resolved `[[wikilinks]]` in the initial payload.
 
