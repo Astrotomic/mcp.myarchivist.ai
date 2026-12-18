@@ -11,9 +11,10 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description(
-    'Update an existing link\'s alias. Only the alias field can be changed via this tool; to '.
-    'change the source or target of a link, delete it and create a new one, or use '.
-    'bulk_link_maintenance to rename an alias campaign-wide.'
+    'Rename or repoint one existing wikilink. Supply alias to change its displayed label and preserve '.
+    'the source markup. Supply both to_type and to_id to repoint it to a verified campaign entity. '.
+    'Both changes can be made in one request; the source record stays the same. For World links, '.
+    'inspect the campaign summary with get_campaign. Use bulk_link_maintenance only for an intended campaign-wide edit.'
 )]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]

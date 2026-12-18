@@ -30,7 +30,7 @@ final readonly class UpdateCampaign extends WriteApiAction
     protected function request(ValidatedInput $input): Response
     {
         return $this->client->patch(
-            "/v1/campaigns/{$input->string('campaign_id')}",
+            "/v1/campaigns/{$input->string('campaign_id')}?preserve_wikilinks=true",
             $input->except('campaign_id'),
         );
     }

@@ -161,10 +161,10 @@ Existing OAuth clients that connected before `agent_write` was advertised need t
 | Tool | Description |
 |------|-------------|
 | `list_campaigns` | List your campaigns. Returns a paginated list. |
-| `get_campaign` | Get a specific campaign by ID. |
+| `get_campaign` | Get a campaign by ID, including its full published summary with wikilinks. |
 | `get_campaign_stats` | Get statistics for a campaign: character count, session count, and more. |
 | `create_campaign` | Create a new campaign. Subject to the account's subscription-tier campaign limit. |
-| `update_campaign` | Partially update campaign metadata (title, description, tones, public/mature flags). |
+| `update_campaign` | Partially update campaign metadata or its published summary. Read the summary first and preserve existing wikilinks. |
 
 ### Sessions
 
@@ -284,10 +284,10 @@ Character Arc is available for player characters (type `PC`).
 
 | Tool | Description |
 |------|-------------|
-| `list_links` | List links between entities. Filter by source/target entity and relationship alias. |
+| `list_links` | List links between supported campaign records. Filter by source/target entity and alias. `World` links originate in the campaign summary returned by `get_campaign`. |
 | `create_link` | Create a Link row between two entities (upserts if `(from_type, from_id, alias)` collides). |
-| `update_link` | Update an existing link's alias. |
-| `delete_link` | Delete a single Link row (does not rewrite the source's text). |
+| `update_link` | Rename a single link's alias, repoint it by providing both `to_type` and `to_id`, or do both while preserving the source markup. |
+| `delete_link` | Delete a link and unwrap its source markup when no other link from the source uses its alias. |
 | `bulk_link_maintenance` | Trigger campaign-wide link maintenance (add/remove/update) via webhook — requires an active subscription tier. |
 
 ### Location maps

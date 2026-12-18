@@ -30,6 +30,7 @@ use App\Exceptions\ArchivistApiException;
 use App\Services\ArchivistClient;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\FeatureTestCase;
 
@@ -76,19 +77,23 @@ final class WriteActionsTest extends FeatureTestCase
     #[Test]
     public function update_campaign_patches_the_target_campaign(): void
     {
+        $summary = str_repeat('A long published recap. ', 500).'[[The Queen]]';
+
         Http::fake([
-            self::BASE_URL.'/v1/campaigns/camp_1' => Http::response($this->fakeCampaign(), 200),
+            self::BASE_URL.'/v1/campaigns/camp_1?preserve_wikilinks=true' => Http::response($this->fakeCampaign(), 200),
         ]);
 
         UpdateCampaign::make()->execute([
             'campaign_id' => 'camp_1',
             'title' => 'Renamed',
+            'summary' => $summary,
         ]);
 
-        Http::assertSent(function (Request $request) {
+        Http::assertSent(function (Request $request) use ($summary) {
             return $request->method() === 'PATCH'
-                && $request->url() === self::BASE_URL.'/v1/campaigns/camp_1'
+                && $request->url() === self::BASE_URL.'/v1/campaigns/camp_1?preserve_wikilinks=true'
                 && $request['title'] === 'Renamed'
+                && $request['summary'] === $summary
                 && ! array_key_exists('campaign_id', $request->data());
         });
     }
@@ -506,7 +511,67 @@ final class WriteActionsTest extends FeatureTestCase
         Http::assertSent(fn (Request $request) => $request->method() === 'PATCH'
             && $request['alias'] === 'the Sovereign'
             && ! array_key_exists('campaign_id', $request->data())
-            && ! array_key_exists('link_id', $request->data()));
+            && ! array_key_exists('link_id', $request->data())
+            && ! array_key_exists('to_id', $request->data())
+            && ! array_key_exists('to_type', $request->data()));
+    }
+
+    #[Test]
+    public function update_link_repoints_without_changing_alias(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/v1/campaigns/camp_1/links/link_1' => Http::response($this->fakeLink(), 200),
+        ]);
+
+        UpdateLink::make()->execute([
+            'campaign_id' => 'camp_1',
+            'link_id' => 'link_1',
+            'to_type' => 'Faction',
+            'to_id' => 'fac_2',
+        ]);
+
+        Http::assertSent(fn (Request $request) => $request->method() === 'PATCH'
+            && $request->url() === self::BASE_URL.'/v1/campaigns/camp_1/links/link_1'
+            && $request['to_id'] === 'fac_2'
+            && $request['to_type'] === 'Faction'
+            && count($request->data()) === 2);
+    }
+
+    #[Test]
+    public function update_link_renames_and_repoints_in_one_request(): void
+    {
+        Http::fake([
+            self::BASE_URL.'/v1/campaigns/camp_1/links/link_1' => Http::response($this->fakeLink(), 200),
+        ]);
+
+        UpdateLink::make()->execute([
+            'campaign_id' => 'camp_1',
+            'link_id' => 'link_1',
+            'alias' => 'the Captain',
+            'to_id' => 'char_3',
+            'to_type' => 'Character',
+        ]);
+
+        Http::assertSent(fn (Request $request) => $request->method() === 'PATCH'
+            && $request['alias'] === 'the Captain'
+            && $request['to_id'] === 'char_3'
+            && $request['to_type'] === 'Character'
+            && count($request->data()) === 3);
+    }
+
+    #[Test]
+    public function update_link_rejects_incomplete_target(): void
+    {
+        Http::fake();
+
+        $this->expectException(ValidationException::class);
+
+        UpdateLink::make()->execute([
+            'campaign_id' => 'camp_1',
+            'link_id' => 'link_1',
+            'alias' => 'the Captain',
+            'to_id' => 'char_3',
+        ]);
     }
 
     #[Test]
