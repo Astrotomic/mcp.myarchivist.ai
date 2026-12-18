@@ -10,7 +10,10 @@ use Laravel\Mcp\Server\Tools\Annotations\IsIdempotent;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Get a specific MyArchivist campaign by its ID.')]
+#[Description(
+    'Get a MyArchivist campaign by its ID, including its description and complete published summary. '.
+    'The summary includes wikilink markup and is the source text of World links.'
+)]
 #[IsReadOnly(true)]
 #[IsDestructive(false)]
 #[IsIdempotent(true)]

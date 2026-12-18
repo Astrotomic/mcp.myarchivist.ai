@@ -11,10 +11,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description(
-    'Delete a single link between entities. This removes the Link record but does NOT rewrite '.
-    'the source record\'s text; any [[alias]] markup in the source description will remain until '.
-    'the source is next edited. Use bulk_link_maintenance with operation=remove if you also want '.
-    'the wikilink brackets stripped from all references to the target across the campaign.'
+    'Delete a single link between campaign records by link ID. When no other link from the same source uses '.
+    'the stored alias key, this removes its matching wikilink formatting while preserving the displayed text. Distinct piped keys can share a display label. '.
+    'Use bulk_link_maintenance with operation=remove for an intended campaign-wide removal.'
 )]
 #[IsReadOnly(false)]
 #[IsDestructive(true)]

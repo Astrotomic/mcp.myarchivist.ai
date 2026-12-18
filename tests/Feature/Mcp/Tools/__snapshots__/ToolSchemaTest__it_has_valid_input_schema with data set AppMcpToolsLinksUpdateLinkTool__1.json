@@ -8,12 +8,24 @@
         },
         "alias": {
             "type": "string"
+        },
+        "to_id": {
+            "type": "string"
+        },
+        "to_type": {
+            "enum": [
+                "Character",
+                "Faction",
+                "Location",
+                "Item",
+                "Moment"
+            ],
+            "type": "string"
         }
     },
     "type": "object",
     "required": [
         "campaign_id",
-        "link_id",
-        "alias"
+        "link_id"
     ]
 }

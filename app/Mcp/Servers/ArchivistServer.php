@@ -125,7 +125,7 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
 
 1. **Read first with `with_links: true`** — every Get/List tool for Character, Faction, Location, Item, Moment, Beat, Session, and Journal now accepts this parameter (default false to preserve legacy behavior). Without it, stored text comes back with wikilinks stripped and is not a safe source for an edit.
 
-2. **Preserve existing markup** — leave `[[Alice|Al]]` intact unless you intend to change the alias/target. For compendium text, removing an existing link from the submitted text blocks the save. For an intentional removal, use `delete_link` and then edit the text. To repoint an existing link, use the explicit link tool with the verified target ID; changing the bracket text alone does not retarget it.
+2. **Preserve existing markup** — copy `[[Alice|Al]]` verbatim from the source. For compendium text, removing an existing link from the submitted text blocks the save. For an intentional removal, use `list_links` to identify the link ID, then `delete_link` and edit the updated text. To repoint an existing link, pass its link ID and the verified target ID to `update_link`.
 
 3. **Understand the per-type contract**:
    - **Compendium entities (Character/Faction/Location/Item + Character.backstory)** — New brackets create a link only on a unique exact campaign match. Existing targets are preserved. Review the `wikilink_changes` response for additions and unresolved labels. If a label is ambiguous and the correct entity is known, use `create_link` with its actual ID.
@@ -135,9 +135,9 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
 
 4. **When updating compendium text (description / backstory)** — use this order every time:
    1. Fetch the entity with `with_links: true`.
-   2. Call `list_links` with `from_id` = the entity's id and `from_type` = `Character`, `Backstory`, `Faction`, `Location`, or `Item`, matching the text field. Store every returned `alias` in memory.
+   2. Call `list_links` with `from_id` = the entity's id and `from_type` = `Character`, `Backstory`, `Faction`, `Location`, or `Item`, matching the text field. Keep the original bracket text and corresponding link IDs and aliases in memory.
    3. Draft or rewrite the prose.
-   4. Re-wrap each stored link `alias` as `[[alias]]` anywhere that alias still appears in the new text (use `[[Target Name|alias]]` only when that link intentionally used a different display label).
+   4. Preserve existing bracket text wherever the linked reference remains, including the full contents of piped markup. Re-read the source after an explicit link edit.
    5. **Discovery pass:** for other proper nouns / entity references in the draft, call `list_characters`, `list_factions`, `list_locations`, and/or `list_items` with the `search` parameter — one call per candidate name. Read only `character_name` or `name` (and `aliases` when present) from matches; do not ingest full `description` bodies unless you need detail. Paginate only when search is inconclusive — there is no separate "names only" endpoint.
    6. Wrap confirmed matches per the **Wikilink markup format** rules below. Use `create_link` only for a verified explicit target if text alone is ambiguous.
    7. Write with the matching update tool and report any unresolved labels.
@@ -145,12 +145,12 @@ Textual references between records use `[[Target Name|Optional Alias]]` markup. 
 5. **When creating compendium records from scratch** — after drafting text, run the discovery pass (steps 5–6 above) before the create call, then include all resolved `[[wikilinks]]` in the initial payload.
 
 6. **Wikilink markup format (do not get this wrong)**:
-   - In `[[Target Name|Alias]]`, the **left** side is used only to resolve the entity; the **right** side becomes `Link.alias`. If there is no pipe, both sides are the same string and that string is the alias.
-   - The UI builds a link map keyed by `Link.alias`. Bracket text must match that alias exactly or the link will not render — even when a Link row looks correct in the database.
+   - For new markup, `[[Target Name|Alias]]` supplies the exact entity name on the left and the visible label on the right. Newly resolved API links use the display alias.
+   - An existing piped reference can have either `Link.alias = Target Name|Alias` or `Link.alias = Alias`. If a matching full-inner key exists, it takes precedence over the display-only key. Distinct full-inner keys may share a display label. Keep each original bracket span intact and identify the correct link ID before editing a relationship.
    - **Default:** when prose uses an entity's full name, write `[[Exact Name From API]]` with **no pipe**. Copy `character_name` or `name` byte-for-byte from `list_*` results; do not copy typography from surrounding prose (e.g. do not substitute curly apostrophes for straight ones).
    - **Pipe only when the visible label differs from the entity name**, e.g. `[[Queen Whatsherface|the queen]]` where the prose says "the queen".
-   - **Never** write `[[Name|Name]]`, never put the "canonical" name on the left and a prose variant on the right for the same entity, and never mix look-alike characters (straight `'` vs curly `'`, etc.) across the pipe.
-   - When re-wrapping aliases from `list_links`, the string inside `[[…]]` must match the stored `alias` field exactly.
+   - Avoid redundant pipes such as `[[Name|Name]]` and copy exact names and typography.
+   - To retarget a legacy full-inner key, call `update_link` with both target fields and omit `alias`; the full stored key stays intact. Create and rename aliases with plain display text without square brackets, pipes or line breaks.
 
 ## Properties and Character Arc
 
