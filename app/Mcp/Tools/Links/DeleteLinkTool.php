@@ -11,8 +11,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description(
-    'Delete a single link between campaign records. When no other link from the same source uses '.
-    'the alias, this removes its wikilink formatting while preserving the displayed text. '.
+    'Delete a single link between campaign records by link ID. When no other link from the same source uses '.
+    'the stored alias key, this removes its matching wikilink formatting while preserving the displayed text. Distinct piped keys can share a display label. '.
     'Use bulk_link_maintenance with operation=remove for an intended campaign-wide removal.'
 )]
 #[IsReadOnly(false)]
