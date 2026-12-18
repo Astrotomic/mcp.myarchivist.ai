@@ -15,7 +15,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
     'like a Character belonging to a Faction, a Location contained in another Location, or a '.
     'Session referencing an Item. from_type may be Character/Faction/Location/Item/Moment/GameSession/'.
     'Beat/Backstory/Journal/World; to_type must be Character/Faction/Location/Item/Moment. The '.
-    'alias is the display text that gets wrapped as [[alias]] in the source record\'s text. If a '.
+    'alias is plain display text without wikilink delimiters; it gets wrapped as [[alias]] in the source record\'s text. '.
+    'For World, use the campaign ID as from_id, then include the alias in its published summary. If a '.
     'link already exists for the same source type, source ID, and normalized alias, this replaces its target.'
 )]
 #[IsReadOnly(false)]
