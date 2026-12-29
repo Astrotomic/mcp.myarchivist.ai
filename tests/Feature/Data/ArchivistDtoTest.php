@@ -150,6 +150,27 @@ class ArchivistDtoTest extends FeatureTestCase
         $this->assertEmpty($reported);
     }
 
+    public function test_campaign_dtos_accept_session_review_enabled_from_api(): void
+    {
+        $reported = $this->captureReported(function () {
+            $campaign = [
+                'id' => 'camp_1',
+                'title' => 'Shadows',
+                'public' => false,
+                'mature' => false,
+                'created_at' => '2024-01-01',
+            ];
+
+            $listItem = new CampaignDataShort([...$campaign, 'session_review_enabled' => false]);
+            $detail = new CampaignData([...$campaign, 'session_review_enabled' => true]);
+
+            $this->assertFalse($listItem->get('session_review_enabled'));
+            $this->assertTrue($detail->get('session_review_enabled'));
+        });
+
+        $this->assertEmpty($reported);
+    }
+
     public function test_journal_data_short_accepts_content_from_list_endpoint(): void
     {
         $reported = $this->captureReported(function () {
