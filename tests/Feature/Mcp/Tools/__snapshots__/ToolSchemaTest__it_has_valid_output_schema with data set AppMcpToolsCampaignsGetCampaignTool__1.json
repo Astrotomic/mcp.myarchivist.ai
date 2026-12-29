@@ -57,6 +57,12 @@
                 "null"
             ]
         },
+        "session_review_enabled": {
+            "type": [
+                "boolean",
+                "null"
+            ]
+        },
         "summary": {
             "type": [
                 "string",

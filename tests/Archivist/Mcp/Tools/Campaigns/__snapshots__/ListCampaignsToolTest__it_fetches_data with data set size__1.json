@@ -14,6 +14,7 @@
             "updated_at": "2026-07-07T23:15:46.324000",
             "archived": false,
             "archived_at": null,
+            "session_review_enabled": null,
             "viewer_role": null
         }
     ],
